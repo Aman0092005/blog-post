@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publish</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Press+Start+2P&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles/publish.css">
+</head>
+<body>
+    
+     <nav class="navigation-bar">
+        <p>LOGO</p>
+        <a href="/personal?email=<%= email %>">Personal Posts</a>
+        <a href="/public?email=<%= email %>">Public Posts</a>
+        <a href="/feedback?email=<%= email %>">About us</a>
+    </nav>
+
+    <h1>POST</h1>
+
+    <section class="form-section">
+        <form action="/submit" method="post">
+            <input type="hidden" name="email" class="email" value="<%= email %>">
+            <input type="text" name="title" class="title" placeholder="Enter Your Title" required>
+            <input type="text" name="type" class="type" placeholder="Enter The Content Type" required>
+            <textarea name="content" rows="10" cols="50" class="content" placeholder="Enter Your Content Here..." required></textarea>
+            <button type="submit">Publish</button>
+        </form>
+    </section>
+
+</body>
+</html>

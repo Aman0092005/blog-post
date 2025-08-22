@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="styles/feedback.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Press+Start+2P&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+
+     <nav class="navigation-bar">
+        <p>LOGO</p>
+        <!-- <form action="/personal">
+            <input type="hidden" name="email" value="">
+            <button type="submit" class="btn">Personal Posts</button>
+        </form>
+        <form action="/public">
+            <input type="hidden" name="email" value="">
+            <button type="submit" class="btn">Public Posts</button>
+        </form> -->
+        <a href="/personal?email=<%= email %>">Personal Posts</a>
+        <a href="/public?email=<%= email %>">Public Posts</a>
+        <a href="#" id="third">Feedback</a>
+
+    </nav>
+
+
+
+    <main class="form-signin form-container">
+  <form method="post" action="/feedback">
+
+    <h1>Feedback Form</h1>
+
+    <div class="form-floating" bis_skin_checked="1">
+      <input type="text" class="form-control" id="floatingInput" placeholder="name@example.com" fdprocessedid="vst2u" name="problemName">
+      <label for="floatingInput">Problem Name</label>
+    </div>
+    <div class="form-floating" bis_skin_checked="1">
+      <input type="text" class="form-control" id="floatingPassword" placeholder="Describe Your Problem" fdprocessedid="m4uqn" name="problemDescribe">
+      <label for="floatingPassword">Describe Your Problem</label>
+    </div>
+    <input type="hidden" name="email" value="<%= email %>">
+    <button class="w-100 btn btn-lg btn-primary" type="submit" fdprocessedid="zexc1">Send</button>
+    <p class="mt-5 mb-3 text-muted">© 2025</p>
+  </form>
+</main>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

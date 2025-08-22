@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Blogs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Press+Start+2P&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles/personal.css">
+</head>
+
+<body>
+
+    <nav class="navigation-bar">
+        <p>LOGO</p>
+        <a href="#" id="first">Personal Posts</a>
+        <a href="/public?email=<%= data%>">Public Posts</a>
+        <a href="/feedback?email=<%= data %>">Feedback</a>
+    </nav>
+
+
+
+    <div class="publish">
+        <h1>Your Blog Posts</h1>
+        <form action="/publish" method="post">
+            <input type="hidden" name="email" value="<%= data %>">
+            <button type="submit" id="btn-post">Create Post</button>
+        </form>
+    </div>
+
+
+    <% if(locals.found) { %>
+        <section class="post-section">
+            <% for(var i=0;i<locals.user.posts.length;i++) { %>
+                <div class="post-container">
+                    <h2>
+                        <%= locals.user.posts[i].title %>
+                    </h2>
+                    <h4>
+                        <%= locals.user.posts[i].type %>
+                    </h4>
+                    <p>
+                        <%= locals.user.posts[i].content %>
+                    </p>
+
+                    <div class="form-container">
+                        <form action="/edit" method="post" class="edit">
+                            <input type="hidden" name="email" value="<%= locals.user.email%>">
+                            <input type="hidden" name="postId" value="<%= locals.user.posts[i].postId%>">
+                            <button>Edit</button>
+                        </form>
+                        <form class="delete" action="/delete" method="post">
+                            <input type="hidden" name="email" value="<%= locals.user.email%>">
+                            <input type="hidden" name="postId" value="<%= locals.user.posts[i].postId%>">
+                            <button>Delete</button>
+                        </form>
+                    </div>
+                </div>
+                <% } %>
+        </section>
+        <% } else { %>
+            <h3>Not any Posts Yet on this Email <%= data %>
+            </h3>
+            <% } %>
+</body>
+
+</html>

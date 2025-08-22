@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Press+Start+2P&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles/index.css">
+
+</head>
+
+<body>
+    <nav class="navigation-bar">
+        <p>LOGO</p>
+        <!-- <form action="/personal">
+            <input type="hidden" name="email" value="">
+            <button type="submit" class="btn">Personal Posts</button>
+        </form>
+        <form action="/public">
+            <input type="hidden" name="email" value="">
+            <button type="submit" class="btn">Public Posts</button>
+        </form> -->
+        <a href="/personal?email=">Personal Posts</a>
+        <a href="/public?email=">Public Posts</a>
+        <a href="/feedback?emal=">About us</a>
+
+    </nav>
+
+
+    <section class="main-section">
+        <div class="main-container">
+            <h1>Share and Discover Knowledge from People Everywhere</h1>
+            <p>A community space where you can post your thoughts and learn from others.</p>
+
+            <form action="/personal" method="post">
+            <input type="email" name="email" placeholder="Enter Your Email">
+            <button type="submit">Enter</button>
+            </form>
+            
+        </div>
+
+        <!-- <picture> -->
+            <!-- Small devices -->
+            <!-- <source media="(max-width: 1128px)" srcset="../public/images/hero-background.jpg"> -->
+
+            <!-- Larger devices -->
+            <!-- <img src="../public/images/hero-background.jpg" alt="Hero Section Image"> -->
+        <!-- </picture> -->
+
+
+    </section>
+
+</body>
+
+</html>

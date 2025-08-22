@@ -1,0 +1,129 @@
+html {
+    font-size: 62.5%;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+
+
+/* NAVIGATION */
+.navigation-bar{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0.8rem 2.4rem;
+    background-color: #F0F0F0;
+}
+
+nav p{
+    font-size: 3.2rem;
+    font-weight: 700;
+    color: #181818;
+}
+
+
+nav a{
+    font-size: 1.8rem;
+    display: inline-block;
+    font-family: "Roboto", sans-serif;
+    font-weight: 500;
+    color: #696969;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease 0.2s;  /* animate only the border color with a delay */
+}
+
+
+nav a:hover{
+    border-bottom-color: #181818;  /* only color changes, width is stable */
+}
+
+nav a:active{
+    border-bottom-color: #181818;
+}
+
+
+
+
+h1{
+    text-align: center;
+    font-size: 2.4rem;
+    margin-top: 3.4rem;
+}
+
+
+
+/* FORM SECTION */
+
+form{
+    display: flex;
+    flex-direction: column;
+    max-width: 80rem;
+    margin: 3.2rem auto;
+    gap: 1.8rem;
+    background-color: whitesmoke;
+    padding: 2.4rem;
+    border-radius: 5px;
+}
+
+input{
+    width: 70%;
+    padding: 0.8rem 1.6rem;
+    font-family: "Roboto", sans-serif;
+    letter-spacing: 1px;
+    border-radius: 5px;
+    border: 3px solid #181818;
+    font-weight: 400;
+}
+
+textarea{
+    padding: 1.6rem;
+    font-family: "Roboto", sans-serif;
+    font-weight: 500;
+    border-radius: 5px;
+    border: 3px solid #181818;
+}
+
+button{
+    font-size: 1.3rem;
+    padding: 0.9rem 0;
+    background-color: #696969;
+    color: #fff;
+    border: 3px solid #696969;
+    border-radius: 8px;
+}
+
+
+
+
+/* MEDIA QUERY */
+
+@media(max-width: 1140px)
+{
+    html{
+        font-size: 50%;
+    }
+    
+}
+
+
+@media(max-width: 405px)
+{
+    html{
+        font-size: 37.5%;
+    }
+    
+}
+
+@media(max-width:330px)
+{
+    html{
+        font-size: 25%;
+    }
+    
+}

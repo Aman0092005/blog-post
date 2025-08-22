@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Blogs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Press+Start+2P&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles/personal.css">
+</head>
+
+<body>
+
+    <nav class="navigation-bar">
+        <p>LOGO</p>
+        <a href="/personal?email=<%= email %>">Personal Posts</a>
+        <a href="#" id="second">Public Posts</a>
+        <a href="/feedback?email=<%= email %>">Feedback</a>
+    </nav>
+
+
+
+    <div class="publish">
+        <h1>Public Blog Posts</h1>
+        <form action="/publish" method="post">
+            <input type="hidden" name="email" value="<%= email %>">
+            <button type="submit" id="btn-post">Create Post</button>
+        </form>
+    </div>
+
+
+    <% if(locals.flag) { %>
+        <section class="post-section">
+            <% for(var i=0;i<locals.users.length;i++) { %>
+                <% for(var j=0;j<locals.users[i].posts.length;j++) { %>      
+                <div class="post-container">
+                    <h2>
+                        <%= locals.users[i].posts[j].title %>
+                    </h2>
+                    <h4>
+                        <%= locals.users[i].posts[j].type %>
+                    </h4>
+                    <p>
+                        <%= locals.users[i].posts[j].content %>
+                    </p>
+                </div>
+                <% } %>
+                <% } %>
+        </section>
+        <% } else { %>
+            <h3>Searching...</h3>
+            <% } %>
+</body>
+
+</html>
